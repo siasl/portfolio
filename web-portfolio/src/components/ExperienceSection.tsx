@@ -43,7 +43,7 @@ const ROLES: Role[] = [
 /** Trail-log experience timeline: scannable outcomes for hiring managers. */
 const ExperienceSection: React.FC = () => (
     <section id="experience" className="pt-2">
-        <TopoDivider elevation="02 / EXPERIENCE" />
+        <TopoDivider elevation="03 / EXPERIENCE" />
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 md:grid-cols-12 md:py-20">
             <div className="md:col-span-4">
                 <KineticHeading as="h2" text="Experience" className="section-title" />

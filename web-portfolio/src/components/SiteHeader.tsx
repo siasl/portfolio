@@ -112,11 +112,6 @@ const SiteHeader: React.FC = () => {
                                     Work
                                 </a>
                             </li>
-                            <li>
-                                <a href="#experience" onClick={go('experience')} className="link-underline inline-flex min-h-[44px] items-center px-3 hover:text-accent">
-                                    Experience
-                                </a>
-                            </li>
                             <li
                                 ref={makingContainerRef}
                                 className="relative"
@@ -179,6 +174,11 @@ const SiteHeader: React.FC = () => {
                                 )}
                             </li>
                             <li>
+                                <a href="#experience" onClick={go('experience')} className="link-underline inline-flex min-h-[44px] items-center px-3 hover:text-accent">
+                                    Experience
+                                </a>
+                            </li>
+                            <li>
                                 <a href="#about" onClick={go('about')} className="link-underline inline-flex min-h-[44px] items-center px-3 hover:text-accent">
                                     About
                                 </a>
@@ -215,11 +215,6 @@ const SiteHeader: React.FC = () => {
                             </a>
                         </li>
                         <li>
-                            <a href="#experience" onClick={go('experience')} className="flex min-h-[44px] items-center py-2 text-lg font-medium hover:text-accent active:opacity-75">
-                                Experience
-                            </a>
-                        </li>
-                        <li>
                             <a href="#making" onClick={go('making')} className="flex min-h-[44px] items-center py-2 text-lg font-medium hover:text-accent active:opacity-75">
                                 Making
                             </a>
@@ -236,6 +231,11 @@ const SiteHeader: React.FC = () => {
                                     </li>
                                 ))}
                             </ul>
+                        </li>
+                        <li>
+                            <a href="#experience" onClick={go('experience')} className="flex min-h-[44px] items-center py-2 text-lg font-medium hover:text-accent active:opacity-75">
+                                Experience
+                            </a>
                         </li>
                         <li>
                             <a href="#about" onClick={go('about')} className="flex min-h-[44px] items-center py-2 text-lg font-medium hover:text-accent active:opacity-75">

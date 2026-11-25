@@ -44,7 +44,7 @@ Both light and dark themes are first-class, following the OS `prefers-color-sche
 ## Layout, Radius & Elevation
 
 - **Container & reading width:** `max-w-6xl` outer container, `max-w-prose` (`38rem`) for body copy on case studies so reading lines stay ~65 characters.
-- **Rhythm (RHYTHM 3):** Sections vary visibly in composition: full-bleed night-sky hero, asymmetric `7/5` and `5/7` work grid, timeline experience list, mixed-ratio Making showcase, three-column About layout, and bold single-email Contact footer.
+- **Rhythm (RHYTHM 3):** Sections vary visibly in composition: full-bleed night-sky hero, asymmetric `7/5` and `5/7` work grid, mixed-ratio Making gallery, timeline experience list, three-column About layout, and bold single-email Contact footer.
 - **Responsive states:** Define smooth reflow across phone, tablet (2-column intermediate states), and desktop. Keep all interactive targets at least 44x44px with clear gaps.
 - **Radii:** Two deliberate radii across site chrome: `4px` (`sm`) for controls/stamps and `10px` (`lg`) for media frames and panels. Avoid uniform pill shapes across controls.
 - **Elevation:** Site chrome stays crisp and grounded with hairline borders (`border-line`) and vintage-print framing. Soft shadows are reserved strictly for elevated product UI frames and overlays so elevation signals depth.

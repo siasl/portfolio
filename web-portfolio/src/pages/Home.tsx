@@ -13,8 +13,8 @@ const Home: React.FC = () => {
     <>
         <Hero />
         <WorkGrid />
-        <ExperienceSection />
         <MakingSection />
+        <ExperienceSection />
         <AboutSection />
         <Footer />
     </>

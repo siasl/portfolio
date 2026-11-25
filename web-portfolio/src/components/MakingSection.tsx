@@ -46,7 +46,7 @@ const MakingSection: React.FC = () => {
 
     return (
         <section id="making" className="pt-2">
-            <TopoDivider elevation="03 / MAKING" />
+            <TopoDivider elevation="02 / MAKING" />
             <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
@@ -99,28 +99,31 @@ const MakingSection: React.FC = () => {
 
                         <figure className="sm:col-span-2 md:col-span-12">
                             <MagneticCard strength={4}>
-                                <Link to="/work/book-arts" className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+                                <a
+                                    href="https://jibbitz.silashowe.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12"
+                                >
                                     <div className="md:order-2 md:col-span-7">
-                                        <PreviewVideo
-                                            src="/assets/previews/book-arts.mp4"
-                                            poster="/assets/previews/book-arts.jpg"
-                                            className="aspect-[16/9] w-full rounded-lg object-cover"
-                                        />
+                                        <div aria-hidden="true" className="theme-light dark:rounded-lg dark:bg-paper dark:p-3">
+                                            <JibbitzPreview />
+                                        </div>
                                     </div>
                                     <div className="md:order-1 md:col-span-5">
-                                        <span className="font-mono text-[12px] text-muted">Paper engineering · Printmaking</span>
+                                        <span className="font-mono text-[12px] text-muted">Browser tool · STL / 3MF export</span>
                                         <h3 className="heading mt-1 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
-                                            Book Arts
+                                            Jibbitz generator
                                         </h3>
                                         <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
-                                            Pop-up paper engineering and hand-bound monotype books, including a camping-trip
-                                            pop-up book and <i>Tied Up</i>.
+                                            Turns any uploaded image into a 3D-printable Crocs charm in the browser: reduces
+                                            the art to four filament colors, extrudes the relief in 3D, and exports print-ready STL and 3MF files.
                                         </p>
                                         <span className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-semibold underline decoration-ink/35 underline-offset-[4px] transition-colors group-hover:text-accent group-hover:decoration-accent">
-                                            View Book Arts
+                                            Launch jibbitz.silashowe.com ↗
                                         </span>
                                     </div>
-                                </Link>
+                                </a>
                             </MagneticCard>
                         </figure>
 
@@ -145,31 +148,28 @@ const MakingSection: React.FC = () => {
 
                         <figure className="sm:col-span-2 md:col-span-12">
                             <MagneticCard strength={4}>
-                                <a
-                                    href="https://jibbitz.silashowe.com"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12"
-                                >
+                                <Link to="/work/book-arts" className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12">
                                     <div className="md:col-span-7">
-                                        <div aria-hidden="true" className="theme-light dark:rounded-lg dark:bg-paper dark:p-3">
-                                            <JibbitzPreview />
-                                        </div>
+                                        <PreviewVideo
+                                            src="/assets/previews/book-arts.mp4"
+                                            poster="/assets/previews/book-arts.jpg"
+                                            className="aspect-[16/9] w-full rounded-lg object-cover"
+                                        />
                                     </div>
                                     <div className="md:col-span-5">
-                                        <span className="font-mono text-[12px] text-muted">Browser tool · STL / 3MF export</span>
+                                        <span className="font-mono text-[12px] text-muted">Paper engineering · Printmaking</span>
                                         <h3 className="heading mt-1 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
-                                            Jibbitz generator
+                                            Book Arts
                                         </h3>
                                         <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
-                                            Turns any uploaded image into a 3D-printable Crocs charm in the browser: reduces
-                                            the art to four filament colors, extrudes the relief in 3D, and exports print-ready STL and 3MF files.
+                                            Pop-up paper engineering and hand-bound monotype books, including a camping-trip
+                                            pop-up book and <i>Tied Up</i>.
                                         </p>
                                         <span className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-semibold underline decoration-ink/35 underline-offset-[4px] transition-colors group-hover:text-accent group-hover:decoration-accent">
-                                            Launch jibbitz.silashowe.com ↗
+                                            View Book Arts
                                         </span>
                                     </div>
-                                </a>
+                                </Link>
                             </MagneticCard>
                         </figure>
                     </div>
