@@ -5,7 +5,7 @@ import { Figure } from '../components/StoryMedia';
 import { ZoomImage, type LightboxItem } from '../components/Lightbox';
 import { getProject } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { KineticHeading, TrailMarker } from '../components/AlpineMotifs';
+import { KineticHeading } from '../components/AlpineMotifs';
 
 const PhotoVideo: React.FC = () => {
     useDocumentTitle('Photo & Video');
@@ -19,15 +19,12 @@ const PhotoVideo: React.FC = () => {
     return (
         <>
             <article className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 md:pt-12">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <Link
-                        to={{ pathname: '/', hash: '#making' }}
-                        className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
-                    >
-                        ← Back to Making
-                    </Link>
-                    <TrailMarker tier="green" label="Photo & Video" />
-                </div>
+                <Link
+                    to={{ pathname: '/', hash: '#making' }}
+                    className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
+                >
+                    ← Back to Making
+                </Link>
 
                 <KineticHeading
                     as="h1"

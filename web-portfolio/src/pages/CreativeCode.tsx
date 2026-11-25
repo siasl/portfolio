@@ -9,7 +9,7 @@ import {
     type CreativeCodeSketch,
 } from '../data/creativeCode';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { KineticHeading, TopoDivider, TrailMarker } from '../components/AlpineMotifs';
+import { KineticHeading, TopoDivider } from '../components/AlpineMotifs';
 
 const SketchSection: React.FC<{ sketch: CreativeCodeSketch }> = ({ sketch }) => {
     const heading = (
@@ -62,15 +62,12 @@ const CreativeCode: React.FC = () => {
         <>
             <article>
                 <header className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 md:pt-12">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                        <Link
-                            to={{ pathname: '/', hash: '#making' }}
-                            className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
-                        >
-                            ← Back to Making
-                        </Link>
-                        <TrailMarker tier="green" label="Creative Code" />
-                    </div>
+                    <Link
+                        to={{ pathname: '/', hash: '#making' }}
+                        className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
+                    >
+                        ← Back to Making
+                    </Link>
 
                     <KineticHeading
                         as="h1"

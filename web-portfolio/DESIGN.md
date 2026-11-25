@@ -11,7 +11,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Color Palette & Themes
 
-Both light and dark themes are first-class and controlled via the header toggle (respecting `prefers-color-scheme` on first visit, saved in `localStorage`).
+Both light and dark themes are first-class, following the OS `prefers-color-scheme` setting on load and on live OS changes (with an optional non-persistent header toggle for the current visit).
 
 ### Neutrals (Base Canvas & Text)
 - **Light mode (Warm Paper):**
@@ -49,16 +49,14 @@ Both light and dark themes are first-class and controlled via the header toggle 
 - **Radii:** Two deliberate radii across site chrome: `4px` (`sm`) for controls/stamps and `10px` (`lg`) for media frames and panels. Avoid uniform pill shapes across controls.
 - **Elevation:** Site chrome stays crisp and grounded with hairline borders (`border-line`) and vintage-print framing. Soft shadows are reserved strictly for elevated product UI frames and overlays so elevation signals depth.
 
-## Identity Motifs (Alpine Craft & Trail Map)
+## Identity Motifs
 
 Every motif serves structure or navigation rather than pure wallpaper:
 
-1. **Topographic contour lines & trail-map geometry:** Subtle SVG contour lines and crisp map-frame dividers separate major sections or anchor surfaces, replacing generic dot or blueprint grids.
-2. **Vintage ski-poster & lift-ticket details:** Structured metadata headers (year, role, stack, context) styled with crisp print borders and compact stamp-like alignment that pair naturally with `National Park` and `Newsreader`.
-3. **Functional trail-difficulty markers (Green Circle, Blue Square, Black Diamond):** Used with an explicit legend and accessible text (never color alone, never decorative status dots) to signal project scope/category:
-   - **Green Circle** (Alpine Pine): Creative experiments, sketches, photography, and short-form explorations.
-   - **Blue Square** (Trail Cobalt): Shipped internal tools, automations, and focused utilities.
-   - **Black Diamond** (Ink): End-to-end systems, multi-stakeholder product builds, and physical-hardware prototypes.
+1. **Topographic contour lines:** Subtle SVG contour lines separate major sections and anchor the hero photo corner, replacing generic dot or blueprint grids.
+2. **Structured print metadata:** Crisp hairline borders and monospace metadata stamps (years, roles, stacks) pair naturally with `Newsreader` and `National Park`.
+3. **Hold on ski trail-difficulty icons:** Green circle / blue square / black diamond markers are paused until there is a cohesive, site-wide way to integrate them.
+4. **Photography emphasis:** Keep `Photo & Video` accessible in the `Making` dropdown archive rather than highlighting photography prominently in homepage copy or feature tiles.
 
 ## Motion & Creative-Code Choreography (MOTION 3)
 

@@ -9,14 +9,12 @@
   <meta name="color-scheme" content="light dark" />
   <title>Silas Howe</title>
   <script>
-    // Apply the saved or system theme before first paint to avoid a flash.
+    // Match the OS color scheme before first paint and clear any stale saved override.
     (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
+      try { localStorage.removeItem('theme'); } catch (e) {}
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

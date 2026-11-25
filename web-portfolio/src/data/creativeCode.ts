@@ -99,7 +99,7 @@ export const creativeCodeSketches: CreativeCodeSketch[] = [
             'A Gaussian-splat point cloud converted from a photo using Apple’s SHARP model, packed into a binary float buffer, and rendered in p5.js WebGL with a custom GLSL stroke shader.',
         details:
             'Each point twinkles, catches a depth-sweeping wave, and scales by distance from the camera as it flies into the scene.',
-        interactionHint: 'Screen recording. Open it full screen to orbit and zoom.',
+        interactionHint: 'Screen recording. Click the preview to open full screen and orbit or zoom.',
         liveUrl: 'https://siasl.github.io/Creative-Code/3D/',
         codeUrl: 'https://github.com/siasl/Creative-Code/tree/main/3D',
         layout: 'stack',
@@ -124,8 +124,7 @@ export const creativeCodeSketches: CreativeCodeSketch[] = [
         liveUrl: 'https://siasl.github.io/Creative-Code/Data%20Visualizer/',
         codeUrl: 'https://github.com/siasl/Creative-Code/tree/main/Data%20Visualizer',
         layout: 'stack',
-        loadMode: 'click',
-        loadNote: 'Loads ~22 MB of enriched Spotify playlist JSON and renders 8 interactive D3 charts.',
+        loadMode: 'auto',
         frame: {
             kind: 'responsive',
             height: 760,
@@ -141,7 +140,7 @@ export const creativeCodeSketches: CreativeCodeSketch[] = [
             'A neural network trained on 800 drum-annotated songs, inspired by SNL’s “More Cowbell” and LCD Soundsystem’s “Daft Punk Is Playing at My House.”',
         details:
             'Give Bruce Dickinson a YouTube link or an audio file and he scores how much cowbell is in it. Switch to the studio view to inspect the spectrogram and label hits to help retrain the model.',
-        interactionHint: 'Screen recording. Open it full screen to upload audio or paste a YouTube link.',
+        interactionHint: 'Screen recording. Click the preview to open the live app in a new tab.',
         liveUrl: 'https://cowbell.silashowe.com/',
         codeUrl: 'https://github.com/siasl/Creative-Code/tree/main/cowbell-detector',
         layout: 'stack',
@@ -170,9 +169,9 @@ export const creativeCodeSketches: CreativeCodeSketch[] = [
         frame: {
             kind: 'tall-scroll',
             width: 520,
-            viewportHeight: 680,
+            viewportHeight: 640,
             maxWidth: 540,
-            bg: '#FFFFFF',
+            bg: '#222222',
         },
     },
     {
@@ -194,26 +193,6 @@ export const creativeCodeSketches: CreativeCodeSketch[] = [
             height: 1000,
             maxWidth: 520,
             bg: '#0C1A32',
-        },
-    },
-    {
-        id: 'atlas-a',
-        title: 'Atlas A',
-        shortTitle: 'Atlas A',
-        tools: 'p5.js',
-        summary:
-            'An early p5.js geometry study recreating two variations of the ATLAS Institute “A” mark with quads and circles.',
-        interactionHint: 'Click anywhere on the canvas to toggle between the two forms.',
-        liveUrl: 'https://siasl.github.io/Creative-Code/Atlas%20A/',
-        codeUrl: 'https://github.com/siasl/Creative-Code/tree/main/Atlas%20A',
-        layout: 'split',
-        loadMode: 'auto',
-        frame: {
-            kind: 'fixed',
-            width: 600,
-            height: 500,
-            maxWidth: 600,
-            bg: '#FFFFFF',
         },
     },
 ];

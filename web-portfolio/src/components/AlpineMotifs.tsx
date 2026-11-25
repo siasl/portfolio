@@ -2,65 +2,177 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-export type TrailTier = 'green' | 'blue' | 'black';
+const WAVE_WIDTH = 1120;
+const WAVE_STEPS = 48;
 
-const TRAIL_META: Record<TrailTier, { label: string; color: string; short: string }> = {
-    green: { label: 'Exploration', color: 'text-pine', short: 'Green circle: exploration and creative study' },
-    blue: { label: 'Shipped Tool', color: 'text-cobalt', short: 'Blue square: shipped tool or automation' },
-    black: { label: 'End-to-End Build', color: 'text-ink', short: 'Black diamond: multi-part product or hardware system' },
-};
+function sampleWavePath(
+    midY: number,
+    baseFreq: number,
+    basePhase: number,
+    baseAmp: number,
+    energy: number,
+    phase: number,
+    sloshClock: number,
+    sloshAmp: number,
+    rippleFreq: number,
+    rippleAmp: number,
+    phaseSign: 1 | -1,
+    sloshOffset: number,
+): string {
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= WAVE_STEPS; i++) {
+        const u = i / WAVE_STEPS;
+        const x = u * WAVE_WIDTH;
+        const base = baseAmp * Math.sin(u * Math.PI * baseFreq + basePhase);
+        const envelope = 0.45 + 0.55 * Math.sin(Math.PI * u);
+        const slosh = sloshAmp * Math.cos(Math.PI * u + sloshOffset) * Math.sin(sloshClock - sloshOffset);
+        const ripple = rippleAmp * Math.sin(u * Math.PI * rippleFreq + phaseSign * phase) * envelope;
+        const y = midY + base + energy * (slosh + ripple);
+        pts.push([x, y]);
+    }
 
-/** Functional ski trail-difficulty marker paired with visible category text. */
-export const TrailMarker: React.FC<{
-    tier: TrailTier;
-    label?: string;
-    className?: string;
-}> = ({ tier, label, className = '' }) => {
-    const meta = TRAIL_META[tier];
-    const text = label ?? meta.label;
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ` Q ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+    return d;
+}
+
+const REST_PRIMARY = sampleWavePath(17, 4, 0.4, 2.4, 0, 0, 0, 3.2, 6, 6.8, -1, 0);
+const REST_SECONDARY = sampleWavePath(19, 5, 1.9, 1.8, 0, 0, 0, 2.6, 7.5, 5.4, 1, 0.55);
+
+/** Scroll-reactive wave divider: scrolling jostles the surface, then damped sloshing settles back to calm. */
+export const TopoDivider: React.FC<{ elevation?: string; className?: string }> = ({ elevation, className = '' }) => {
+    const reduced = useReducedMotion();
+    const containerRef = useRef<HTMLDivElement>(null);
+    const primaryRef = useRef<SVGPathElement>(null);
+    const secondaryRef = useRef<SVGPathElement>(null);
+
+    useEffect(() => {
+        if (reduced) return;
+        const container = containerRef.current;
+        if (!container) return;
+
+        let inView = false;
+        let rafId: number | null = null;
+        let lastTime = 0;
+        let lastScrollY = window.scrollY;
+        let energy = 0;
+        let travelVel = 0;
+        let phase1 = 0;
+        let phase2 = 0;
+        let sloshClock = 0;
+
+        const draw = (e: number) => {
+            if (primaryRef.current) {
+                primaryRef.current.setAttribute(
+                    'd',
+                    sampleWavePath(17, 4, 0.4, 2.4, e, phase1, sloshClock, 3.2, 6, 6.8, -1, 0),
+                );
+            }
+            if (secondaryRef.current) {
+                secondaryRef.current.setAttribute(
+                    'd',
+                    sampleWavePath(19, 5, 1.9, 1.8, e, phase2, sloshClock, 2.6, 7.5, 5.4, 1, 0.55),
+                );
+            }
+        };
+
+        const tick = (now: number) => {
+            const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+            lastTime = now;
+
+            phase1 += (4.4 + travelVel * 0.5) * dt;
+            phase2 += (3.4 - travelVel * 0.38) * dt;
+            sloshClock += 6.4 * dt;
+
+            // Exponential damping settles the tub back to calm ~2.5s after scrolling stops.
+            energy *= Math.exp(-1.45 * dt);
+            travelVel *= Math.exp(-3.0 * dt);
+
+            if (!inView || (energy < 0.004 && Math.abs(travelVel) < 0.05)) {
+                energy = 0;
+                travelVel = 0;
+                draw(0);
+                rafId = null;
+                lastTime = 0;
+                return;
+            }
+
+            draw(energy);
+            rafId = window.requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+            if (rafId === null) {
+                lastTime = 0;
+                rafId = window.requestAnimationFrame(tick);
+            }
+        };
+
+        const onScroll = () => {
+            const currentY = window.scrollY;
+            const dy = currentY - lastScrollY;
+            lastScrollY = currentY;
+            if (!inView || dy === 0) return;
+
+            const impulse = Math.min(Math.abs(dy) * 0.022, 0.5);
+            energy = Math.min(1, energy + impulse);
+            travelVel = Math.max(-16, Math.min(16, travelVel + dy * 0.11));
+            start();
+        };
+
+        const observer = new IntersectionObserver(
+            entries => {
+                inView = entries.some(e => e.isIntersecting);
+                if (inView) {
+                    lastScrollY = window.scrollY;
+                }
+            },
+            { rootMargin: '120px 0px' },
+        );
+        observer.observe(container);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('scroll', onScroll);
+            if (rafId !== null) window.cancelAnimationFrame(rafId);
+        };
+    }, [reduced]);
+
     return (
-        <span className={`inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold tracking-[0.02em] ${meta.color} ${className}`}>
-            <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
-                {tier === 'green' && <circle cx="6" cy="6" r="5" fill="currentColor" />}
-                {tier === 'blue' && <rect x="1.25" y="1.25" width="9.5" height="9.5" rx="1" fill="currentColor" />}
-                {tier === 'black' && <polygon points="6,0.6 11.4,6 6,11.4 0.6,6" fill="currentColor" />}
-            </svg>
-            <span>{text}</span>
-        </span>
+        <div ref={containerRef} className={`relative mx-auto max-w-6xl px-5 sm:px-8 ${className}`} aria-hidden="true">
+            <div className="relative flex items-center">
+                <svg
+                    viewBox="0 0 1120 34"
+                    preserveAspectRatio="none"
+                    className="h-[32px] w-full overflow-hidden text-ink/25"
+                    fill="none"
+                >
+                    <path ref={primaryRef} d={REST_PRIMARY} stroke="currentColor" strokeWidth="1.25" />
+                    <path
+                        ref={secondaryRef}
+                        d={REST_SECONDARY}
+                        stroke="currentColor"
+                        strokeWidth="0.8"
+                        strokeDasharray="4 4"
+                        opacity="0.65"
+                    />
+                </svg>
+                {elevation && (
+                    <span className="ml-3 shrink-0 font-mono text-[11px] tracking-[0.06em] text-muted">
+                        {elevation}
+                    </span>
+                )}
+            </div>
+        </div>
     );
 };
-
-/** Subtle topographic contour line divider tying major sections to the alpine trail-map motif. */
-export const TopoDivider: React.FC<{ elevation?: string; className?: string }> = ({ elevation, className = '' }) => (
-    <div className={`relative mx-auto max-w-6xl px-5 sm:px-8 ${className}`} aria-hidden="true">
-        <div className="relative flex items-center">
-            <svg
-                viewBox="0 0 1120 26"
-                preserveAspectRatio="none"
-                className="h-[22px] w-full text-ink/20"
-                fill="none"
-            >
-                <path
-                    d="M0 13 C 140 4, 240 22, 390 13 C 540 4, 680 21, 830 12 C 950 5, 1040 19, 1120 13"
-                    stroke="currentColor"
-                    strokeWidth="1.15"
-                />
-                <path
-                    d="M0 18 C 160 10, 270 25, 420 17 C 570 9, 710 24, 860 16 C 970 10, 1055 21, 1120 17"
-                    stroke="currentColor"
-                    strokeWidth="0.7"
-                    strokeDasharray="4 4"
-                    opacity="0.65"
-                />
-            </svg>
-            {elevation && (
-                <span className="ml-3 shrink-0 font-mono text-[11px] tracking-[0.06em] text-muted">
-                    {elevation}
-                </span>
-            )}
-        </div>
-    </div>
-);
 
 /**
  * Kinetic word-by-word heading entrance inspired by the SILAS Loop sketch.

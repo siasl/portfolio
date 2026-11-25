@@ -8,16 +8,7 @@ import { Figure, FigureGrid } from '../components/StoryMedia';
 import { resolveAssetUrl } from '../utils/urls';
 import AnimatedLead from '../components/AnimatedLead';
 import { MockupControls } from '../components/previews/MockupControls';
-import { KineticHeading, TopoDivider, TrailMarker, type TrailTier } from '../components/AlpineMotifs';
-
-const PROJECT_TIERS: Record<string, TrailTier> = {
-    'call-light': 'black',
-    'pretty-pulses': 'blue',
-    'personal-automations': 'blue',
-    'do-board': 'black',
-    'xr': 'green',
-    'book-arts': 'green',
-};
+import { KineticHeading, TopoDivider } from '../components/AlpineMotifs';
 
 const Body: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <div className="max-w-prose space-y-4 leading-relaxed text-ink/85">{children}</div>
@@ -114,21 +105,17 @@ const CaseStudy: React.FC = () => {
     const next = caseStudies[(index + 1) % caseStudies.length];
     const back = project.group === 'work' ? '#work' : '#making';
     const backLabel = project.group === 'work' ? '← Back to Selected projects' : '← Back to Making';
-    const tier = PROJECT_TIERS[project.id] ?? 'blue';
 
     return (
         <>
             <article>
                 <header className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 md:pt-12">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                        <Link
-                            to={{ pathname: '/', hash: back }}
-                            className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
-                        >
-                            {backLabel}
-                        </Link>
-                        <TrailMarker tier={tier} />
-                    </div>
+                    <Link
+                        to={{ pathname: '/', hash: back }}
+                        className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted hover:text-accent"
+                    >
+                        {backLabel}
+                    </Link>
 
                     <KineticHeading
                         as="h1"

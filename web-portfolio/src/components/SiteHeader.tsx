@@ -98,7 +98,7 @@ const SiteHeader: React.FC = () => {
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
                 <Link
                     to="/"
-                    className="inline-flex min-h-[44px] items-center font-serif text-xl font-medium transition-colors hover:text-accent active:opacity-75"
+                    className="inline-flex min-h-[44px] items-center font-serif text-[28px] font-medium leading-none transition-colors hover:text-accent active:opacity-75"
                     onClick={() => window.scrollTo(0, 0)}
                 >
                     Silas Howe

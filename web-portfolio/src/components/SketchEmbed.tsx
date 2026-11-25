@@ -10,7 +10,7 @@ interface SketchEmbedProps {
     compact?: boolean;
 }
 
-const LOAD_TIMEOUT_MS = 12000;
+const LOAD_TIMEOUT_MS = 25000;
 
 /**
  * Responsive, lazily mounted iframe wrapper for Creative Code sketches.
@@ -93,22 +93,13 @@ const SketchEmbed: React.FC<SketchEmbedProps> = ({ sketch, compact = false }) =>
             transformOrigin: 'top left',
         };
     } else if (frame.kind === 'tall-scroll') {
-        const w = containerWidth || Math.min(frame.maxWidth, frame.width);
-        const scale = Math.min(1, w / frame.width);
-        stageHeight = Math.round(frame.viewportHeight * scale);
-        scrolling = 'yes';
-        iframeStyle =
-            scale < 1
-                ? {
-                      width: frame.width,
-                      height: frame.viewportHeight,
-                      transform: `scale(${scale})`,
-                      transformOrigin: 'top left',
-                  }
-                : {
-                      width: '100%',
-                      height: frame.viewportHeight,
-                  };
+        // Avoid CSS transform scaling on scrollable iframes, which breaks scroll bounds and adds scrollbar gutters.
+        stageHeight = frame.viewportHeight;
+        scrolling = 'auto';
+        iframeStyle = {
+            width: '100%',
+            height: frame.viewportHeight,
+        };
     } else {
         const minW = frame.minWidth ?? 0;
         if (minW > 0 && containerWidth > 0 && containerWidth < minW) {
@@ -154,14 +145,21 @@ const SketchEmbed: React.FC<SketchEmbedProps> = ({ sketch, compact = false }) =>
                     </div>
                 )}
                 <MockupPauseProvider paused={previewPaused}>
-                    <div style={{ backgroundColor: frame.bg }}>
+                    <a
+                        href={sketch.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${sketch.title} in a new tab`}
+                        className="group block transition-opacity hover:opacity-95 active:opacity-90"
+                        style={{ backgroundColor: frame.bg }}
+                    >
                         <PreviewVideo
                             src={sketch.preview.video}
                             poster={sketch.preview.poster}
                             style={{ aspectRatio: sketch.preview.aspect }}
                             className="mx-auto block w-full max-w-3xl object-cover"
                         />
-                    </div>
+                    </a>
                 </MockupPauseProvider>
             </div>
         );
@@ -242,7 +240,7 @@ const SketchEmbed: React.FC<SketchEmbedProps> = ({ sketch, compact = false }) =>
                     backgroundColor: active ? (frame.bg ?? '#FFFFFF') : undefined,
                 }}
             >
-                {active ? (
+                {active && containerWidth > 0 ? (
                     <>
                         {!loaded && (
                             <div
@@ -281,7 +279,6 @@ const SketchEmbed: React.FC<SketchEmbedProps> = ({ sketch, compact = false }) =>
                             src={sketch.liveUrl}
                             title={sketch.title}
                             scrolling={scrolling}
-                            loading="lazy"
                             onLoad={() => { setLoaded(true); setTimedOut(false); }}
                             allow="fullscreen; autoplay"
                             referrerPolicy="no-referrer"
@@ -289,7 +286,7 @@ const SketchEmbed: React.FC<SketchEmbedProps> = ({ sketch, compact = false }) =>
                             style={iframeStyle}
                         />
                     </>
-                ) : effectiveLoadMode === 'click' ? (
+                ) : effectiveLoadMode === 'click' && !active ? (
                     <div className="flex min-h-[260px] flex-col items-start justify-center gap-4 bg-paper px-6 py-10 sm:px-8">
                         <div className="max-w-prose space-y-1.5">
                             <p className="font-semibold text-ink">

@@ -44,15 +44,6 @@ const Hero: React.FC = () => {
 
             <div className="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:px-8 md:py-24">
                 <div className="max-w-2xl">
-                    {/* Lift-ticket metadata strip: real location and credentials, not a decorative pill. */}
-                    <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-l-2 border-[#E47456] pl-3 font-mono text-[12px] tracking-[0.05em] text-white/85">
-                        <span>BOULDER, CO</span>
-                        <span aria-hidden="true">·</span>
-                        <span>CU BOULDER ATLAS M.S.</span>
-                        <span aria-hidden="true">·</span>
-                        <span>EX-QUALTRICS</span>
-                    </div>
-
                     <KineticHeading
                         as="h1"
                         immediate
@@ -68,7 +59,7 @@ const Hero: React.FC = () => {
                     >
                         Four years at Qualtrics building internal extensions and healthcare workflows that saved teams
                         350+ hours a year. Now in CU Boulder’s Creative Technology &amp; Design master’s program,
-                        combining software engineering with physical craft, creative code, and night-sky photography.
+                        combining software engineering with physical craft, creative code, and human oriented design.
                     </motion.p>
 
                     <motion.div

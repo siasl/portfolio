@@ -25,7 +25,7 @@ const AboutSection: React.FC = () => (
                         technology: things you can hold, print, and play with, not just click.
                     </p>
                     <p>
-                        When I’m not building, I’m usually skiing, out after dark with a camera, or making pop-up books.
+                        When I’m not building, I’m usually skiing or making pop-up books.
                     </p>
                 </div>
                 <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-6 text-[15px] leading-relaxed">
@@ -39,7 +39,7 @@ const AboutSection: React.FC = () => (
                     </div>
                     <div className="rounded-sm border border-line p-3.5">
                         <dt className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-pine">Make</dt>
-                        <dd className="mt-1 text-ink/85">Laser cutting, paper engineering, printmaking, photography, After Effects.</dd>
+                        <dd className="mt-1 text-ink/85">Laser cutting, paper engineering, printmaking, After Effects.</dd>
                     </div>
                 </dl>
             </div>

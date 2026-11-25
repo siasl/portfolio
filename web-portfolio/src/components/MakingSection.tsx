@@ -1,57 +1,27 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { resolveAssetUrl } from '../utils/urls';
 import PreviewVideo from './PreviewVideo';
 import SketchEmbed from './SketchEmbed';
 import JibbitzPreview from './previews/JibbitzPreview';
 import { MockupPauseProvider } from './previews/MockupControls';
 import { creativeCodeSketches } from '../data/creativeCode';
-import { KineticHeading, MagneticCard, TopoDivider, TrailMarker } from './AlpineMotifs';
+import { KineticHeading, MagneticCard, TopoDivider } from './AlpineMotifs';
 
 type Item = {
     kind: string;
     src: string;
-    width: number;
-    height: number;
-    alt: string;
+    loop: string;
     caption: React.ReactNode;
     to: string;
     className: string;
     imgClass: string;
-    loop?: string;
 };
 
 const ITEMS: Item[] = [
     {
-        kind: 'Book arts',
-        src: '/assets/previews/book-arts.jpg',
-        width: 960,
-        height: 540,
-        loop: '/assets/previews/book-arts.mp4',
-        alt: 'A pop-up spread rising as a hand opens the page, with a small cut-paper figure and a handwritten note',
-        caption: <>Pop-up paper engineering and hand-bound monotype books, including a camping-trip pop-up book and <i>Tied Up</i>.</>,
-        to: '/work/book-arts',
-        className: 'sm:col-span-2 md:col-span-7',
-        imgClass: 'aspect-[16/9]',
-    },
-    {
-        kind: 'Photography',
-        src: '/assets/cards/milky-way.jpg',
-        width: 1400,
-        height: 933,
-        alt: 'The Milky Way over Mount Monadnock',
-        caption: <>The Milky Way over Mount Monadnock, New Hampshire.</>,
-        to: '/photo-video#photography',
-        className: 'sm:col-span-2 md:col-span-5',
-        imgClass: 'aspect-[4/3]',
-    },
-    {
         kind: 'Video',
         src: '/assets/video/frisbeePoster.png',
-        width: 1080,
-        height: 1920,
         loop: '/assets/video/Perspective_3.mp4',
-        alt: 'Looping preview of a forced-perspective video where I appear giant behind a house throwing a frisbee',
         caption: <>Forced-perspective frisbee video shot and edited in After Effects (8.2M views, 1M likes on TikTok).</>,
         to: '/photo-video#video',
         className: 'sm:col-span-1 md:col-span-6',
@@ -60,10 +30,7 @@ const ITEMS: Item[] = [
     {
         kind: 'XR',
         src: '/assets/previews/xr.jpg',
-        width: 480,
-        height: 984,
         loop: '/assets/previews/xr.mp4',
-        alt: 'A Snapchat AR lens placing low-poly farm animals behind a fence in a real room',
         caption: <>AR lenses built in Snapchat Lens Studio: farm animals, furniture placement, a paper sailboat, and a retro radio.</>,
         to: '/work/xr',
         className: 'sm:col-span-1 md:col-span-6',
@@ -73,7 +40,7 @@ const ITEMS: Item[] = [
 
 const FEATURED_SKETCH = creativeCodeSketches.find(s => s.id === 'loop-project') ?? creativeCodeSketches[0];
 
-/** Mixed-ratio gallery of creative coding, paper engineering, video, photography, XR, and standalone tools. */
+/** Mixed-ratio gallery of creative coding, paper engineering, video, AR lenses, and standalone tools. */
 const MakingSection: React.FC = () => {
     const [paused, setPaused] = useState(false);
 
@@ -85,7 +52,7 @@ const MakingSection: React.FC = () => {
                     <div>
                         <KineticHeading as="h2" text="Making" className="section-title" />
                         <p className="mt-2.5 max-w-prose leading-relaxed text-ink/85">
-                            Creative coding, paper engineering, printmaking, video, photography, AR lenses, and standalone browser tools.
+                            Creative coding, paper engineering, printmaking, video, AR lenses, and standalone browser tools.
                         </p>
                     </div>
                     <button
@@ -102,10 +69,6 @@ const MakingSection: React.FC = () => {
                     <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-12">
                         <div className="grid grid-cols-1 items-center gap-6 sm:col-span-2 md:col-span-12 md:grid-cols-12">
                             <div className="md:col-span-7">
-                                <div className="mb-2 flex items-center justify-between border-b border-line pb-1.5">
-                                    <TrailMarker tier="green" label="Creative code" />
-                                    <span className="font-mono text-[12px] text-muted">p5.js · Matter.js · D3 · WebGL</span>
-                                </div>
                                 {paused ? (
                                     <div className="flex aspect-[16/9] items-center justify-center rounded-lg border border-line bg-[#181715] px-6 text-center font-mono text-[13px] text-[#ECE8DF]">
                                         SILAS Loop paused. Select Play motion above to resume.
@@ -117,7 +80,8 @@ const MakingSection: React.FC = () => {
                             <div className="md:col-span-5">
                                 <MagneticCard strength={4}>
                                     <Link to="/creative-code" className="group block">
-                                        <h3 className="heading text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
+                                        <span className="font-mono text-[12px] text-muted">p5.js · Matter.js · D3 · WebGL</span>
+                                        <h3 className="heading mt-1 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
                                             Creative Code sketches
                                         </h3>
                                         <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
@@ -133,28 +97,46 @@ const MakingSection: React.FC = () => {
                             </div>
                         </div>
 
+                        <figure className="sm:col-span-2 md:col-span-12">
+                            <MagneticCard strength={4}>
+                                <Link to="/work/book-arts" className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+                                    <div className="md:order-2 md:col-span-7">
+                                        <PreviewVideo
+                                            src="/assets/previews/book-arts.mp4"
+                                            poster="/assets/previews/book-arts.jpg"
+                                            className="aspect-[16/9] w-full rounded-lg object-cover"
+                                        />
+                                    </div>
+                                    <div className="md:order-1 md:col-span-5">
+                                        <span className="font-mono text-[12px] text-muted">Paper engineering · Printmaking</span>
+                                        <h3 className="heading mt-1 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
+                                            Book Arts
+                                        </h3>
+                                        <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
+                                            Pop-up paper engineering and hand-bound monotype books, including a camping-trip
+                                            pop-up book and <i>Tied Up</i>.
+                                        </p>
+                                        <span className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-semibold underline decoration-ink/35 underline-offset-[4px] transition-colors group-hover:text-accent group-hover:decoration-accent">
+                                            View Book Arts
+                                        </span>
+                                    </div>
+                                </Link>
+                            </MagneticCard>
+                        </figure>
+
                         {ITEMS.map(item => (
                             <figure key={item.src} className={item.className}>
                                 <MagneticCard strength={4}>
                                     <Link to={item.to} className="group block">
                                         <div className="mb-2 flex items-center justify-between border-b border-line pb-1.5">
-                                            <TrailMarker tier="green" label={item.kind} />
+                                            <span className="text-sm font-semibold text-ink transition-colors group-hover:text-accent">
+                                                {item.kind}
+                                            </span>
                                             <span className="text-[13px] font-semibold text-muted transition-colors group-hover:text-accent">
                                                 View
                                             </span>
                                         </div>
-                                        {item.loop ? (
-                                            <PreviewVideo src={item.loop} poster={item.src} className={`w-full rounded-lg object-cover ${item.imgClass}`} />
-                                        ) : (
-                                            <img
-                                                src={resolveAssetUrl(item.src)}
-                                                alt={item.alt}
-                                                width={item.width}
-                                                height={item.height}
-                                                loading="lazy"
-                                                className={`w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.015] ${item.imgClass}`}
-                                            />
-                                        )}
+                                        <PreviewVideo src={item.loop} poster={item.src} className={`w-full rounded-lg object-cover ${item.imgClass}`} />
                                     </Link>
                                 </MagneticCard>
                                 <figcaption className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-ink/80">{item.caption}</figcaption>
@@ -170,16 +152,13 @@ const MakingSection: React.FC = () => {
                                     className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12"
                                 >
                                     <div className="md:col-span-7">
-                                        <div className="mb-2 flex items-center justify-between border-b border-line pb-1.5">
-                                            <TrailMarker tier="blue" label="Browser tool" />
-                                            <span className="font-mono text-[12px] text-muted">STL / 3MF export ↗</span>
-                                        </div>
                                         <div aria-hidden="true" className="theme-light dark:rounded-lg dark:bg-paper dark:p-3">
                                             <JibbitzPreview />
                                         </div>
                                     </div>
                                     <div className="md:col-span-5">
-                                        <h3 className="heading text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
+                                        <span className="font-mono text-[12px] text-muted">Browser tool · STL / 3MF export</span>
+                                        <h3 className="heading mt-1 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">
                                             Jibbitz generator
                                         </h3>
                                         <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
